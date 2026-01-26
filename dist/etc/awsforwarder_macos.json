@@ -1,0 +1,368 @@
+{
+  "awslogin": {
+    "frontend": {
+      "host": "localhost",
+      "port": 9401,
+      "address": "0.0.0.0",
+      "threads": 10,
+      "timeout": 30,
+      "root": "/usr/local/awsloginserver/frontend"
+    },
+    "backend": {
+      "threads": 10,
+      "otp": {
+        "key": "<REDACTED-key>"
+      },
+      "onelogin": {
+        "subDomain": "<REDACTED-subDomain>",
+        "user": "<REDACTED-user>",
+        "password": "<REDACTED-password>",
+        "clientId": "<REDACTED-clientId>",
+        "clientSecret": "<REDACTED-clientSecret>",
+        "app-id": {
+          "int": 1571323,
+          "prod": 1557510
+        }
+      },
+      "aws": {
+        "region": "eu-central-1",
+        "session-period": 14400,
+        "secret-period": 3600,
+        "validation-period": 14400,
+        "credentials": "C:/Users/vogje01/.aws/credentials",
+        "account-id": {
+          "int": "226956876431",
+          "prod": "012096702153"
+        },
+        "exec": "C:/Program Files/Amazon/AWSCLIV2/aws.exe"
+      },
+      "kubernetes": {
+        "configfile": "C:/Users/vogje01/.kube/config",
+        "exec": "/usr/local/Kubernetes/kubectl.exe",
+        "clusters": [
+          {
+            "name": "pim-integration-eks",
+            "startcron": "0 0 3 ? * MON-FRI",
+            "endcron": "0 0 19 ? * MON-FRI",
+            "kubectl-context": "arn:aws:eks:eu-central-1:226956876431:cluster/pim-integration-eks"
+          },
+          {
+            "name": "pim-prod-eks",
+            "startcron": "",
+            "endcron": "",
+            "kubectl-context": "arn:aws:eks:eu-central-1:012096702153:cluster/pim-prod-eks"
+          }
+        ],
+        "forwarders": [
+          {
+            "name": "import-onix3-service",
+            "nameSpace": "pim-dev",
+            "type": "postgres",
+            "localPort": 5433,
+            "remotePort": 5433,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-cevugimly6tg.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "artikel-transformations-service",
+            "nameSpace": "pim-dev",
+            "type": "postgres",
+            "localPort": 5434,
+            "remotePort": 5434,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-cevugimly6tg.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "datenlieferanten",
+            "nameSpace": "pim-dev",
+            "type": "postgres",
+            "localPort": 5435,
+            "remotePort": 5435,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-cevugimly6tg.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "import-image-service",
+            "nameSpace": "pim-dev",
+            "type": "postgres",
+            "localPort": 5436,
+            "remotePort": 5436,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-cevugimly6tg.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "protokollierung-service",
+            "nameSpace": "pim-dev",
+            "type": "postgres",
+            "localPort": 5437,
+            "remotePort": 5437,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-cevugimly6tg.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "file-pickup",
+            "nameSpace": "pim-dev",
+            "type": "postgres",
+            "localPort": 5438,
+            "remotePort": 5438,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-cevugimly6tg.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "notification-center",
+            "nameSpace": "pim-dev",
+            "type": "postgres",
+            "localPort": 5439,
+            "remotePort": 5439,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-cevugimly6tg.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "opensearch",
+            "nameSpace": "pim-dev",
+            "type": "opensearch",
+            "localPort": 10080,
+            "remotePort": 10080,
+            "clusterPort": 80,
+            "active": true,
+            "secret": "",
+            "cluster": "cluster-cevugimly6tg.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "katalogdaten-db",
+            "nameSpace": "pim-dev",
+            "type": "mongo",
+            "localPort": 27018,
+            "remotePort": 27018,
+            "clusterPort": 27017,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-cevugimly6tg.eu-central-1.docdb.amazonaws.com"
+          },
+          {
+            "name": "import-onix3-service",
+            "nameSpace": "pim-int",
+            "type": "postgres",
+            "localPort": 6433,
+            "remotePort": 6433,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-cevugimly6tg.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "artikel-transformations-service",
+            "nameSpace": "pim-int",
+            "type": "postgres",
+            "localPort": 6434,
+            "remotePort": 6434,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-cevugimly6tg.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "datenlieferanten",
+            "nameSpace": "pim-int",
+            "type": "postgres",
+            "localPort": 6435,
+            "remotePort": 6435,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-cevugimly6tg.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "import-image-service",
+            "nameSpace": "pim-int",
+            "type": "postgres",
+            "localPort": 6436,
+            "remotePort": 6436,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-cevugimly6tg.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "protokollierung-service",
+            "nameSpace": "pim-int",
+            "type": "postgres",
+            "localPort": 6437,
+            "remotePort": 6437,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-cevugimly6tg.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "file-pickup",
+            "nameSpace": "pim-int",
+            "type": "postgres",
+            "localPort": 6438,
+            "remotePort": 6438,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-cevugimly6tg.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "notification-center",
+            "nameSpace": "pim-int",
+            "type": "postgres",
+            "localPort": 6439,
+            "remotePort": 6439,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-cevugimly6tg.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "opensearch",
+            "nameSpace": "pim-int",
+            "type": "opensearch",
+            "localPort": 10180,
+            "remotePort": 10180,
+            "clusterPort": 80,
+            "active": true,
+            "secret": "",
+            "cluster": "cluster-cevugimly6tg.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "katalogdaten-db",
+            "nameSpace": "pim-int",
+            "type": "mongo",
+            "localPort": 28018,
+            "remotePort": 28018,
+            "clusterPort": 27017,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-cevugimly6tg.eu-central-1.docdb.amazonaws.com"
+          },
+          {
+            "name": "import-onix3-service",
+            "nameSpace": "pim-prod",
+            "type": "postgres",
+            "localPort": 7433,
+            "remotePort": 7433,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-chx4vyuv4cxe.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "artikel-transformations-service",
+            "nameSpace": "pim-prod",
+            "type": "postgres",
+            "localPort": 7434,
+            "remotePort": 7434,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-chx4vyuv4cxe.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "datenlieferanten",
+            "nameSpace": "pim-prod",
+            "type": "postgres",
+            "localPort": 7435,
+            "remotePort": 7435,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-chx4vyuv4cxe.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "import-image-service",
+            "nameSpace": "pim-prod",
+            "type": "postgres",
+            "localPort": 7436,
+            "remotePort": 7436,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-chx4vyuv4cxe.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "protokollierung-service",
+            "nameSpace": "pim-prod",
+            "type": "postgres",
+            "localPort": 7437,
+            "remotePort": 7437,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-chx4vyuv4cxe.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "file-pickup",
+            "nameSpace": "pim-prod",
+            "type": "postgres",
+            "localPort": 7438,
+            "remotePort": 7438,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-chx4vyuv4cxe.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "notification-center",
+            "nameSpace": "pim-prod",
+            "type": "postgres",
+            "localPort": 7439,
+            "remotePort": 7439,
+            "clusterPort": 5432,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-chx4vyuv4cxe.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "opensearch",
+            "nameSpace": "pim-prod",
+            "type": "opensearch",
+            "localPort": 10280,
+            "remotePort": 10280,
+            "clusterPort": 80,
+            "active": true,
+            "secret": "",
+            "cluster": "cluster-chx4vyuv4cxe.eu-central-1.rds.amazonaws.com"
+          },
+          {
+            "name": "katalogdaten-db",
+            "nameSpace": "pim-prod",
+            "type": "mongo",
+            "localPort": 29018,
+            "remotePort": 29018,
+            "clusterPort": 27017,
+            "active": true,
+            "secret": "<REDACTED-secret>",
+            "cluster": "cluster-cevugimly6tg.eu-central-1.docdb.amazonaws.com"
+          }
+        ]
+      }
+    },
+    "workbench": {
+      "configuration": "C:/Users/vogje01/.sqlworkbench/wb-profiles.properties"
+    },
+    "logging": {
+      "dir": "/usr/local/awsloginserver/log/",
+      "prefix": "awsloginserver",
+      "size": 10485760,
+      "count": 5,
+      "level": "debug"
+    }
+  }
+}
