@@ -1,10 +1,5 @@
 name: Release + Build + Installer (Windows / macOS / Linux)
 
-# Concurrency
-concurrency:
-  group: "pages"
-  cancel-in-progress: true
-
 on:
   push:
     branches: [ "main" ]
@@ -474,6 +469,10 @@ jobs:
     needs:
       - publish
     runs-on: ubuntu-latest
+
+    concurrency:
+      group: "pages"
+      cancel-in-progress: true
 
     environment:
       name: github-pages
