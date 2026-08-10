@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.8.5](https://github.com/jensvogt/awsforwarder/compare/1.8.4...v1.8.5) (2026-08-10)
+
+
+### Bug Fixes
+
+* bug in namespaces during secrets ([958e7ad](https://github.com/jensvogt/awsforwarder/commit/958e7add5cec47ac8aa7548588b0bcfe9b9f4cf3))
+* bug in namespaces during secrets ([3df736c](https://github.com/jensvogt/awsforwarder/commit/3df736ca88dee827a27552cb0f443453caabe8eb))
+* bug in namespaces during secrets ([037569d](https://github.com/jensvogt/awsforwarder/commit/037569d3728288420eb06be012234d97fa80a3c2))
+
 ## [1.8.4](https://github.com/jensvogt/awsforwarder/compare/1.8.3...v1.8.4) (2026-08-10)
 
 
