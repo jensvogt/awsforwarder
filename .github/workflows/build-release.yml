@@ -315,7 +315,9 @@ jobs:
       # Step 6: Build the .deb package
       - name: Build DEB with fpm
         run: |
-          fpm -s dir -t deb --name "${APP_NAME}" --version "${SEMVER}" --architecture amd64 --package "${APP_NAME}-${SEMVER}-amd64.deb" -C "$PACKAGE_DIR" usr/local/$APP_NAME
+          fpm -s dir -t deb --name "${APP_NAME}" --version "${SEMVER}" --architecture amd64 \
+            --depends libssl3 --depends libcurl4 \
+            --package "${APP_NAME}-${SEMVER}-amd64.deb" -C "$PACKAGE_DIR" usr/local/$APP_NAME
 
       # Step 7: Upload .deb artifact
       - name: Upload .deb
