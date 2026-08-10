@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.4](https://github.com/jensvogt/awsforwarder/compare/1.8.3...v1.8.4) (2026-08-10)
+
+
+### Bug Fixes
+
+* **PIM-1234:** remove AWS relogin scheduler ([c2e9c67](https://github.com/jensvogt/awsforwarder/commit/c2e9c6748997eadb139821ff6f4c288fb157e05f))
+
 ## [1.8.3](https://github.com/jensvogt/awsforwarder/compare/v1.8.2...v1.8.3) (2026-08-10)
 
 
