@@ -237,6 +237,8 @@ jobs:
     env:
       BUILD_DIR: "${{ github.workspace }}/build-linux"
       SEMVER: "${{ needs.release-please.outputs.tag_name }}"
+      VCPKG_ROOT: ${{ github.workspace }}/vcpkg
+      VCPKG_DEFAULT_TRIPLET: x64-linux
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -264,11 +266,24 @@ jobs:
           modules: "qtcharts qtimageformats"
           install-deps: true
 
+      # ------------------------
+      # vcpkg (AWS SDK + yaml)
+      # ------------------------
+      - name: Setup vcpkg
+        uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgGitCommitId: '66c0373dc7fca549e5803087b9487edfe3aca0a1'
+
+      - name: Install vcpkg dependencies
+        run: |
+          vcpkg --vcpkg-root=${{env.VCPKG_ROOT}} install aws-sdk-cpp[core,secretsmanager,sts,eks]:${{env.VCPKG_DEFAULT_TRIPLET}}
+          vcpkg --vcpkg-root=${{env.VCPKG_ROOT}} install yaml-cpp:${{env.VCPKG_DEFAULT_TRIPLET}}
+
       - name: Configure (Linux)
         shell: bash
         run: |
           mkdir -p $BUILD_DIR
-          cmake -S . -B $BUILD_DIR -DCMAKE_BUILD_TYPE=Release
+          cmake -S . -B $BUILD_DIR -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=${{ env.VCPKG_ROOT }}/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=${{ env.VCPKG_DEFAULT_TRIPLET }}
 
       - name: Build (Linux)
         shell: bash
@@ -323,6 +338,8 @@ jobs:
       APP_NAME: awsforwarder
       BUILD_DIR: "${{ github.workspace }}/build-linux"
       SEMVER: "${{ needs.release-please.outputs.tag_name }}"
+      VCPKG_ROOT: ${{ github.workspace }}/vcpkg
+      VCPKG_DEFAULT_TRIPLET: x64-linux
 
     steps:
       - uses: actions/checkout@v4
@@ -340,10 +357,23 @@ jobs:
           modules: qtcharts qtimageformats
           install-deps: true
 
+      # ------------------------
+      # vcpkg (AWS SDK + yaml)
+      # ------------------------
+      - name: Setup vcpkg
+        uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgGitCommitId: '66c0373dc7fca549e5803087b9487edfe3aca0a1'
+
+      - name: Install vcpkg dependencies
+        run: |
+          vcpkg --vcpkg-root=${{env.VCPKG_ROOT}} install aws-sdk-cpp[core,secretsmanager,sts,eks]:${{env.VCPKG_DEFAULT_TRIPLET}}
+          vcpkg --vcpkg-root=${{env.VCPKG_ROOT}} install yaml-cpp:${{env.VCPKG_DEFAULT_TRIPLET}}
+
       - name: Configure & Build
         run: |
           mkdir -p $BUILD_DIR
-          cmake -S . -B $BUILD_DIR -DCMAKE_BUILD_TYPE=Release
+          cmake -S . -B $BUILD_DIR -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=${{ env.VCPKG_ROOT }}/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=${{ env.VCPKG_DEFAULT_TRIPLET }}
           cmake --build $BUILD_DIR --parallel $(nproc)
 
       - name: Prepare Linux package folder
