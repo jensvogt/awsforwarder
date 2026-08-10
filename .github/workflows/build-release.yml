@@ -304,6 +304,7 @@ jobs:
           cp -r $QT_ROOT_DIR/lib/* $PACKAGE_DIR/usr/local/awsforwarder/lib
           cp -r $QT_ROOT_DIR/plugins/platforms $PACKAGE_DIR/usr/local/awsforwarder/plugins/
           cp -r $QT_ROOT_DIR/plugins/imageformats $PACKAGE_DIR/usr/local/awsforwarder/plugins/
+          cp -r $QT_ROOT_DIR/plugins/tls $PACKAGE_DIR/usr/local/awsforwarder/plugins/
           cp -r dist/etc/${APP_NAME}_linux.json $PACKAGE_DIR/usr/local/awsforwarder/etc
           
           # Create Qt conf
@@ -389,6 +390,7 @@ jobs:
           cp -r $QT_ROOT_DIR/lib/* $PACKAGE_DIR/usr/local/$APP_NAME/lib/
           cp -r $QT_ROOT_DIR/plugins/platforms $PACKAGE_DIR/usr/local/$APP_NAME/plugins/
           cp -r $QT_ROOT_DIR/plugins/imageformats $PACKAGE_DIR/usr/local/$APP_NAME/plugins/
+          cp -r $QT_ROOT_DIR/plugins/tls $PACKAGE_DIR/usr/local/$APP_NAME/plugins/
           cp -r dist/etc/${APP_NAME}_linux.json $PACKAGE_DIR/usr/local/awsforwarder/etc
 
           cat << EOF > $PACKAGE_DIR/usr/local/$APP_NAME/bin/qt.conf
@@ -398,7 +400,9 @@ jobs:
 
       - name: Build RPM with fpm
         run: |
-          fpm -s dir -t rpm --name "${APP_NAME}" --version "${SEMVER}" --architecture amd64 --package "${APP_NAME}-${SEMVER}-amd64.rpm" -C "$PACKAGE_DIR" usr/local/$APP_NAME
+          fpm -s dir -t rpm --name "${APP_NAME}" --version "${SEMVER}" --architecture amd64 \
+            --depends openssl-libs --depends libcurl \
+            --package "${APP_NAME}-${SEMVER}-amd64.rpm" -C "$PACKAGE_DIR" usr/local/$APP_NAME
 
       - name: Upload RPM
         uses: actions/upload-artifact@v4
