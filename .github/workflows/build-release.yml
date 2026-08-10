@@ -158,7 +158,7 @@ jobs:
     name: Build & Package (macOS)
     runs-on: macos-latest
     needs: release-please
-    #    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
     env:
       BUILD_DIR: "${{ github.workspace }}/build-macos"
       SEMVER: "${{ needs.release-please.outputs.tag_name }}"
@@ -215,13 +215,13 @@ jobs:
 
       - name: Deploy Qt (macdeployqt)
         run: |
-          macdeployqt build/awsforwarder.app -verbose=2
+          macdeployqt "$BUILD_DIR/$APP_NAME.app" -verbose=2
 
       - name: Create DMG
         run: |
-          mkdir dmg
-          cp -R build/awsforwarder.app dmg/
-          hdiutil create awsforwarder.dmg -volname "AwsForwarder" -srcfolder dmg -ov -format UDZO
+          mkdir -p dmg dist
+          cp -R "$BUILD_DIR/$APP_NAME.app" dmg/
+          hdiutil create "dist/$APP_NAME-$SEMVER-macos.dmg" -volname "AwsForwarder" -srcfolder dmg -ov -format UDZO
 
       - name: Upload macOS DMG
         uses: actions/upload-artifact@v4
