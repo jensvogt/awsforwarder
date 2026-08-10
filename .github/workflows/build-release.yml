@@ -384,7 +384,6 @@ jobs:
           # FIX: correct binary path
           cp $BUILD_DIR/$APP_NAME $PACKAGE_DIR/usr/local/$APP_NAME/bin/
           
-          cp dist/etc/$APP_NAME.json $PACKAGE_DIR/usr/local/$APP_NAME/etc/
           cp -r $QT_ROOT_DIR/lib/* $PACKAGE_DIR/usr/local/$APP_NAME/lib/
           cp -r $QT_ROOT_DIR/plugins/platforms $PACKAGE_DIR/usr/local/$APP_NAME/plugins/
           cp -r $QT_ROOT_DIR/plugins/imageformats $PACKAGE_DIR/usr/local/$APP_NAME/plugins/
@@ -411,7 +410,7 @@ jobs:
   publish:
     name: Publish Release & Attach Installers
     runs-on: ubuntu-latest
-    needs: [ release-please, build-windows ]
+    needs: [ release-please, build-windows, build-macos, build-linux-deb, build-linux-rpm ]
 
     env:
       SEMVER: "${{ needs.release-please.outputs.tag_name }}"
@@ -427,23 +426,23 @@ jobs:
           name: installer-windows
           path: artifacts/windows
 
-      #      - name: Download macOS installer
-      #        uses: actions/download-artifact@v4
-      #        with:
-      #          name: installer-macos
-      #          path: artifacts/macos
-      #
-      #      - name: Download Linux Debian package
-      #        uses: actions/download-artifact@v4
-      #        with:
-      #          name: deb-package-linux
-      #          path: artifacts/linux
-      #
-      #      - name: Download Linux RPM package
-      #        uses: actions/download-artifact@v4
-      #        with:
-      #          name: rpm-package-linux
-      #          path: artifacts/linux
+      - name: Download macOS installer
+        uses: actions/download-artifact@v4
+        with:
+          name: installer-macos
+          path: artifacts/macos
+
+      - name: Download Linux Debian package
+        uses: actions/download-artifact@v4
+        with:
+          name: deb-package-linux
+          path: artifacts/linux
+
+      - name: Download Linux RPM package
+        uses: actions/download-artifact@v4
+        with:
+          name: rpm-package-linux
+          path: artifacts/linux
 
       - name: Download Windows Updates
         uses: actions/download-artifact@v4
