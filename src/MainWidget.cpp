@@ -289,21 +289,10 @@ void MainWidget::LogMessage(const QString &level, const QString &file, const int
 
 void MainWidget::StartSecretsThread(const QString &awsAccount, const QString &nameSpace) {
 
-    const int period = Configuration::instance().GetValue<int>("aws.secret-period");
-
     auto *thread = new QThread(this);
     auto *worker = new SessionWorker(nameSpace);
     worker->moveToThread(thread);
 
-    // When thread starts, start the timer
-    auto *timer = new QTimer;
-    timer->setInterval(period * 1000);
-    timer->moveToThread(thread);
-
-    connect(thread, &QThread::started, timer, QOverload<>::of(&QTimer::start));
-    connect(timer, &QTimer::timeout, worker, [worker]() {
-        worker->DoWork("pim-prod", "pim-prod");
-    });
     if (nameSpace == "pim-prod") {
         connect(_ui->prodRefreshButton, &QPushButton::clicked, worker, [worker,awsAccount, nameSpace]() {
             worker->DoWork(awsAccount, nameSpace);
@@ -319,7 +308,6 @@ void MainWidget::StartSecretsThread(const QString &awsAccount, const QString &na
     }
 
     // Cleanup
-    connect(thread, &QThread::finished, timer, &QObject::deleteLater);
     connect(thread, &QThread::finished, worker, &QObject::deleteLater);
 
     thread->start();
