@@ -52,7 +52,7 @@ jobs:
       INSTALLER_DIR: ${{ github.workspace }}\installer
       QT_DIR: ${{ github.workspace }}\Qt
       QT_VERSION: 6.10.1
-      Qt6_DIR: ${{ github.workspace }}\Qt\6.10.1\msvc2022_64"
+      Qt6_DIR: ${{ github.workspace }}\Qt\6.10.1\msvc2022_64
       VCPKG_ROOT: ${{ github.workspace }}\vcpkg
       SEMVER: ${{ needs.release-please.outputs.tag_name }}
       INSTALLER_ID: de.jensvogt.awsforwarder
@@ -99,7 +99,7 @@ jobs:
       - name: Configure CMake
         shell: cmd
         run: |
-          set "QT_PATH=C:\Qt\%QT_VERSION%\msvc2022_64"
+          set "QT_PATH=%QT_DIR%\%QT_VERSION%\msvc2022_64"
           if not exist "%BUILD_DIR%" mkdir "%BUILD_DIR%"
           cmake -S . -B "%BUILD_DIR%" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="%QT_PATH%" -DCMAKE_TOOLCHAIN_FILE="%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake"
 
@@ -304,7 +304,7 @@ jobs:
           cp -r $QT_ROOT_DIR/lib/* $PACKAGE_DIR/usr/local/awsforwarder/lib
           cp -r $QT_ROOT_DIR/plugins/platforms $PACKAGE_DIR/usr/local/awsforwarder/plugins/
           cp -r $QT_ROOT_DIR/plugins/imageformats $PACKAGE_DIR/usr/local/awsforwarder/plugins/
-          cp -r dist/etc/${APP_NAME}.json $PACKAGE_DIR/usr/local/awsforwarder/etc
+          cp -r dist/etc/${APP_NAME}_linux.json $PACKAGE_DIR/usr/local/awsforwarder/etc
           
           # Create Qt conf
           cat << EOF > $PACKAGE_DIR/usr/local/awsforwarder/bin/qt.conf
@@ -388,7 +388,8 @@ jobs:
           cp -r $QT_ROOT_DIR/lib/* $PACKAGE_DIR/usr/local/$APP_NAME/lib/
           cp -r $QT_ROOT_DIR/plugins/platforms $PACKAGE_DIR/usr/local/$APP_NAME/plugins/
           cp -r $QT_ROOT_DIR/plugins/imageformats $PACKAGE_DIR/usr/local/$APP_NAME/plugins/
-          
+          cp -r dist/etc/${APP_NAME}_linux.json $PACKAGE_DIR/usr/local/awsforwarder/etc
+
           cat << EOF > $PACKAGE_DIR/usr/local/$APP_NAME/bin/qt.conf
           [Paths]
           Prefix = ..
