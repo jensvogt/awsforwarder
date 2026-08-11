@@ -90,15 +90,15 @@ void AwsUtils::WriteAwsCredentialsFile(const QString &awsAccount, const Aws::STS
 
     if (awsAccount == "pim-int") {
 
-        settings.setValue("integration/aws_access_key_id", QVariant(QString::fromStdString(outcome.GetResult().GetCredentials().GetAccessKeyId())));
-        settings.setValue("integration/aws_secret_access_key", QVariant(QString::fromStdString(outcome.GetResult().GetCredentials().GetSecretAccessKey())));
-        settings.setValue("integration/aws_session_token", QVariant(QString::fromStdString(outcome.GetResult().GetCredentials().GetSessionToken())));
+        settings.setValue("int/aws_access_key_id", QVariant(QString::fromStdString(outcome.GetResult().GetCredentials().GetAccessKeyId())));
+        settings.setValue("int/aws_secret_access_key", QVariant(QString::fromStdString(outcome.GetResult().GetCredentials().GetSecretAccessKey())));
+        settings.setValue("int/aws_session_token", QVariant(QString::fromStdString(outcome.GetResult().GetCredentials().GetSessionToken())));
 
     } else if (awsAccount == "pim-prod") {
 
-        settings.setValue("production/aws_access_key_id", QVariant(QString::fromStdString(outcome.GetResult().GetCredentials().GetAccessKeyId())));
-        settings.setValue("production/aws_secret_access_key", QVariant(QString::fromStdString(outcome.GetResult().GetCredentials().GetSecretAccessKey())));
-        settings.setValue("production/aws_session_token", QVariant(QString::fromStdString(outcome.GetResult().GetCredentials().GetSessionToken())));
+        settings.setValue("prod/aws_access_key_id", QVariant(QString::fromStdString(outcome.GetResult().GetCredentials().GetAccessKeyId())));
+        settings.setValue("prod/aws_secret_access_key", QVariant(QString::fromStdString(outcome.GetResult().GetCredentials().GetSecretAccessKey())));
+        settings.setValue("prod/aws_session_token", QVariant(QString::fromStdString(outcome.GetResult().GetCredentials().GetSessionToken())));
     }
     settings.sync();
     log_debug("AWS credentials written, account: " + awsAccount);
