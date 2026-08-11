@@ -3,6 +3,9 @@
 #include <QPushButton>
 #include <QStyleFactory>
 #include <QCommandLineParser>
+#include <QFile>
+#include <QFileInfo>
+#include <QDir>
 
 // AWS SDK
 #include <aws/core/Aws.h>
@@ -38,6 +41,15 @@ int main(int argc, char *argv[]) {
     if (const QString configPath = parser.value(configOption); !configPath.isEmpty()) {
         Configuration::instance().SetFilePath(configPath);
     } else {
+#ifdef __APPLE__
+        // The macOS DMG is a plain drag-install with no postinstall script, so the app
+        // seeds the default config itself on first run. An existing (possibly user-edited)
+        // file at the default path is never touched.
+        if (!QFile::exists(DEFAULT_CONFIGURATION_FILE_PATH)) {
+            QDir().mkpath(QFileInfo(DEFAULT_CONFIGURATION_FILE_PATH).absolutePath());
+            QFile::copy(":/config/awsforwarder_macos.json", DEFAULT_CONFIGURATION_FILE_PATH);
+        }
+#endif
         Configuration::instance().SetFilePath(DEFAULT_CONFIGURATION_FILE_PATH);
     }
 

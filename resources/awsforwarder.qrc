@@ -79,4 +79,7 @@
     <qresource prefix="/styles">
         <file>styles/dark.qss</file>
     </qresource>
+    <qresource prefix="/config">
+        <file alias="awsforwarder_macos.json">../dist/etc/awsforwarder_macos.json</file>
+    </qresource>
 </RCC>
