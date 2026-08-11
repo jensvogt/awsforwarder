@@ -119,7 +119,7 @@ jobs:
           New-Item -ItemType Directory -Path $dataDir -Force | Out-Null
           & "$env:QT_DIR\$env:QT_VERSION\msvc2022_64\bin\windeployqt6.exe" $exe --dir $dataDir
           Copy-Item $exe $dataDir
-          Copy-Item dist\etc\awsforwarder_win32.json $dataDir\awsforwarder.json
+          Copy-Item dist\etc\awsforwarder_win32.json $dataDir\awsforwarder.json.default
 
       - name: Build Qt Installer Framework installer
         shell: powershell
@@ -304,7 +304,6 @@ jobs:
           cp -r $QT_ROOT_DIR/lib/* $PACKAGE_DIR/usr/local/awsforwarder/lib
           cp -r $QT_ROOT_DIR/plugins/platforms $PACKAGE_DIR/usr/local/awsforwarder/plugins/
           cp -r $QT_ROOT_DIR/plugins/imageformats $PACKAGE_DIR/usr/local/awsforwarder/plugins/
-          cp -r $QT_ROOT_DIR/plugins/tls $PACKAGE_DIR/usr/local/awsforwarder/plugins/
           cp -r dist/etc/${APP_NAME}_linux.json $PACKAGE_DIR/usr/local/awsforwarder/etc
           
           # Create Qt conf
@@ -317,7 +316,7 @@ jobs:
       - name: Build DEB with fpm
         run: |
           fpm -s dir -t deb --name "${APP_NAME}" --version "${SEMVER}" --architecture amd64 \
-            --depends libssl3 --depends libcurl4 \
+            --config-files "/usr/local/${APP_NAME}/etc/${APP_NAME}_linux.json" \
             --package "${APP_NAME}-${SEMVER}-amd64.deb" -C "$PACKAGE_DIR" usr/local/$APP_NAME
 
       # Step 7: Upload .deb artifact
@@ -390,7 +389,6 @@ jobs:
           cp -r $QT_ROOT_DIR/lib/* $PACKAGE_DIR/usr/local/$APP_NAME/lib/
           cp -r $QT_ROOT_DIR/plugins/platforms $PACKAGE_DIR/usr/local/$APP_NAME/plugins/
           cp -r $QT_ROOT_DIR/plugins/imageformats $PACKAGE_DIR/usr/local/$APP_NAME/plugins/
-          cp -r $QT_ROOT_DIR/plugins/tls $PACKAGE_DIR/usr/local/$APP_NAME/plugins/
           cp -r dist/etc/${APP_NAME}_linux.json $PACKAGE_DIR/usr/local/awsforwarder/etc
 
           cat << EOF > $PACKAGE_DIR/usr/local/$APP_NAME/bin/qt.conf
@@ -401,7 +399,7 @@ jobs:
       - name: Build RPM with fpm
         run: |
           fpm -s dir -t rpm --name "${APP_NAME}" --version "${SEMVER}" --architecture amd64 \
-            --depends openssl-libs --depends libcurl \
+            --config-files "/usr/local/${APP_NAME}/etc/${APP_NAME}_linux.json" --rpm-config-noreplace \
             --package "${APP_NAME}-${SEMVER}-amd64.rpm" -C "$PACKAGE_DIR" usr/local/$APP_NAME
 
       - name: Upload RPM
