@@ -3,7 +3,7 @@
     <DisplayName>AwsForwarder</DisplayName>
     <Description>AwsForwarder</Description>
     <Version>1.8.0</Version>
-    <ReleaseDate>2026-08-10 09:14:41</ReleaseDate>
+    <ReleaseDate>2026-08-11 17:05:34</ReleaseDate>
     <Default>true</Default>
     <Script>installscript.qs</Script>
     <RequiresAdminRights>true</RequiresAdminRights>

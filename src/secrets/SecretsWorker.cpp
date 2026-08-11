@@ -26,7 +26,7 @@ void SecretsWorker::GetPasswords(const QString &awsAccount, const QString &nameS
 
     Aws::Client::ClientConfiguration clientConfig;
     clientConfig.region = _region.toStdString();
-    clientConfig.profileName = awsAccount == "pim-prod" ? "production" : "integration";
+    clientConfig.profileName = awsAccount == "pim-prod" ? "prod" : "int";
     log_info("Secretsmanager configuration initialized, region: " + QString(clientConfig.region.c_str()) + ", profile: " + QString(clientConfig.profileName.c_str()));
 
     const Aws::SecretsManager::SecretsManagerClient ssmClient(ssmCredentials, clientConfig);
