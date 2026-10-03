@@ -63,7 +63,7 @@ private:
     /**
      * @brief UI components
      */
-    Ui::MainWidget *_ui;
+    Ui::MainWidget *_ui{};
 
     /**
      * @brief Sort column index
