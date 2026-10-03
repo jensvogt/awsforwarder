@@ -399,7 +399,7 @@ jobs:
       - name: Build RPM with fpm
         run: |
           fpm -s dir -t rpm --name "${APP_NAME}" --version "${SEMVER}" --architecture amd64 \
-            --config-files "/usr/local/${APP_NAME}/etc/${APP_NAME}_linux.json" --rpm-config-noreplace \
+            --config-files "/usr/local/${APP_NAME}/etc/${APP_NAME}_linux.json" \
             --package "${APP_NAME}-${SEMVER}-amd64.rpm" -C "$PACKAGE_DIR" usr/local/$APP_NAME
 
       - name: Upload RPM
