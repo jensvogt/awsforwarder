@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.8.10](https://github.com/jensvogt/awsforwarder/compare/1.8.9...v1.8.10) (2026-10-03)
+
+
+### Bug Fixes
+
+* new build on linux ([1bede21](https://github.com/jensvogt/awsforwarder/commit/1bede213a4907ea97771120a121665a3dec65f20))
+* new build on linux ([69ba7f7](https://github.com/jensvogt/awsforwarder/commit/69ba7f7aa27f547cc059533ad57d343016284f1e))
+
 ## [1.8.9](https://github.com/jensvogt/awsforwarder/compare/1.8.8...v1.8.9) (2026-10-03)
 
 
