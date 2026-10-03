@@ -304,6 +304,11 @@ jobs:
           cp -r $QT_ROOT_DIR/lib/* $PACKAGE_DIR/usr/local/awsforwarder/lib
           cp -r $QT_ROOT_DIR/plugins/platforms $PACKAGE_DIR/usr/local/awsforwarder/plugins/
           cp -r $QT_ROOT_DIR/plugins/imageformats $PACKAGE_DIR/usr/local/awsforwarder/plugins/
+          # Required for HTTPS (OneLogin / Kubernetes API); without it Qt reports
+          # "No functional TLS backend was found" and every TLS handshake fails.
+          cp -r $QT_ROOT_DIR/plugins/tls $PACKAGE_DIR/usr/local/awsforwarder/plugins/
+          cp -r $QT_ROOT_DIR/plugins/iconengines $PACKAGE_DIR/usr/local/awsforwarder/plugins/
+          cp -r $QT_ROOT_DIR/plugins/networkinformation $PACKAGE_DIR/usr/local/awsforwarder/plugins/
           cp -r dist/etc/${APP_NAME}_linux.json $PACKAGE_DIR/usr/local/awsforwarder/etc
           
           # Create Qt conf
@@ -389,6 +394,11 @@ jobs:
           cp -r $QT_ROOT_DIR/lib/* $PACKAGE_DIR/usr/local/$APP_NAME/lib/
           cp -r $QT_ROOT_DIR/plugins/platforms $PACKAGE_DIR/usr/local/$APP_NAME/plugins/
           cp -r $QT_ROOT_DIR/plugins/imageformats $PACKAGE_DIR/usr/local/$APP_NAME/plugins/
+          # Required for HTTPS (OneLogin / Kubernetes API); without it Qt reports
+          # "No functional TLS backend was found" and every TLS handshake fails.
+          cp -r $QT_ROOT_DIR/plugins/tls $PACKAGE_DIR/usr/local/$APP_NAME/plugins/
+          cp -r $QT_ROOT_DIR/plugins/iconengines $PACKAGE_DIR/usr/local/$APP_NAME/plugins/
+          cp -r $QT_ROOT_DIR/plugins/networkinformation $PACKAGE_DIR/usr/local/$APP_NAME/plugins/
           cp -r dist/etc/${APP_NAME}_linux.json $PACKAGE_DIR/usr/local/awsforwarder/etc
 
           cat << EOF > $PACKAGE_DIR/usr/local/$APP_NAME/bin/qt.conf
