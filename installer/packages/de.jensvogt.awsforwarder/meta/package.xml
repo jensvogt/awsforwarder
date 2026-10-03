@@ -2,8 +2,8 @@
 <Package>
     <DisplayName>AwsForwarder</DisplayName>
     <Description>AwsForwarder</Description>
-    <Version>1.8.6</Version>
-    <ReleaseDate>2026-10-03 12:26:43</ReleaseDate>
+    <Version>1.8.8</Version>
+    <ReleaseDate>2026-10-03 15:55:18</ReleaseDate>
     <Default>true</Default>
     <Script>installscript.qs</Script>
     <RequiresAdminRights>true</RequiresAdminRights>
