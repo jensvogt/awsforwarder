@@ -60,7 +60,7 @@ public:
             log_info("Forwarder background process started, nameSpace: "+nameSpace+", PID: " + QString::number(_process->processId()));
             _processes.append(_process);
         } else {
-            log_error("Could not start forwarder process, nameSpace: " +nameSpace);
+            log_error("Could not start forwarder process, nameSpace: " + nameSpace + ", command: " + command + " " + arguments.join(" ") + ", error: " + _process->errorString());
         }
     }
 
@@ -78,7 +78,8 @@ public:
             result.pid = _process->processId();
         } else {
             result.stdErr = _process->readAllStandardError().trimmed();
-            log_error("Timeout or Error::" + result.stdErr);
+            const QString reason = _process->error() == QProcess::FailedToStart ? "Could not start command" : "Command timed out after 30s";
+            log_error(reason + ", command: " + command + " " + arguments.join(" ") + ", error: " + _process->errorString() + ", stdErr: " + result.stdErr);
         }
         result.exitCode = _process->exitCode();
         _process->deleteLater();
