@@ -133,6 +133,7 @@ jobs:
         with:
           name: installer-windows
           path: installer/${{ env.APP_NAME }}-${{ env.SEMVER }}-windows.exe
+          retention-days: 1
 
       - name: Generate repository
         shell: powershell
@@ -148,6 +149,7 @@ jobs:
         with:
           name: repository
           path: installer/repository
+          retention-days: 1
 
   build-macos:
     name: Build & Package (macOS)
@@ -223,6 +225,7 @@ jobs:
         with:
           name: installer-macos
           path: dist/${{ env.APP_NAME }}-${{ env.SEMVER }}-macos.dmg
+          retention-days: 1
 
   build-linux-deb:
     name: Build & Package (Linux Debian package)
@@ -325,6 +328,7 @@ jobs:
         with:
           name: deb-package-linux
           path: ${{ env.APP_NAME }}-${{ env.SEMVER }}-amd64.deb
+          retention-days: 1
 
   build-linux-rpm:
     name: Build & Package (Linux RPM package)
@@ -407,6 +411,7 @@ jobs:
         with:
           name: rpm-package-linux
           path: ${{ env.APP_NAME }}-${{ env.SEMVER }}-amd64.rpm
+          retention-days: 1
 
   # ====================================================================================================================
   # build-macos, build-linux-rpm, build-linux-deb
