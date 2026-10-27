@@ -89,6 +89,8 @@ RUN_TESTS*
 ZERO_CHECK*
 INSTALL.dir
 awsmock.sln
+*.sln
+build/
 x86
 .suo
 .wsuo
@@ -139,3 +141,4 @@ src/service/btst/srv_sqs_service
 **/ui_*
 **/*.idx
 **/*.user
+**/*.qrc.depends
