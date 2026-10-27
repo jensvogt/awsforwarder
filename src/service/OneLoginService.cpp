@@ -25,6 +25,7 @@ void OneLoginService::GetAccessToken(const QString &host, const QString &path, c
                        });
 }
 
+
 void OneLoginService::GetSamlResponse(const QString &host, const QString &path, const QString &body, const QMap<QString, QString> &headers) {
     QElapsedTimer timer;
     timer.start();
