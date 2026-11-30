@@ -53,7 +53,7 @@ void KubernetesWorker::StartForwarderPod(const QString &awsAccount, const QStrin
     _kubernetesUtils->StartForwarderPod(awsAccount, nameSpace, tempFile.fileName());
 }
 
-bool KubernetesWorker::IsForwarderRunning(const QString &awsAccount, const QString &nameSpace) const {
+bool KubernetesWorker::IsForwarderRunning(const QString &awsAccount, const QString &nameSpace) {
     SystemUtils::FindProcessByName("kubectl");
     return true;
 }
