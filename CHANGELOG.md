@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.14](https://github.com/jensvogt/awsforwarder/compare/1.8.13...v1.8.14) (2026-11-30)
+
+
+### Bug Fixes
+
+* **PIM-1234:** remove unnecessary configurations ([7c9562f](https://github.com/jensvogt/awsforwarder/commit/7c9562fffd9085dbe56ea36ef00205d64e03dcf0))
+
 ## [1.8.13](https://github.com/jensvogt/awsforwarder/compare/1.8.12...v1.8.13) (2026-11-30)
 
 
