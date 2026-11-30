@@ -15,6 +15,7 @@ permissions:
   pull-requests: write
   id-token: write
   pages: write
+  actions: read         # list run artifacts (Pages artifact wait step)
 
 jobs:
   release-please:
@@ -532,6 +533,24 @@ jobs:
           # Unique per attempt: re-running the job would otherwise add another
           # "github-pages" artifact to the same run and deploy-pages fails on duplicates.
           name: github-pages-${{ github.run_attempt }}
+
+      # The artifact list API is eventually consistent; deploy-pages queries it
+      # immediately and can miss the artifact that was just uploaded.
+      - name: Wait for Pages artifact to become visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+        run: |
+          for i in $(seq 1 30); do
+            count=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?name=${ARTIFACT_NAME}" --jq '.total_count')
+            if [ "$count" -ge 1 ]; then
+              echo "Artifact ${ARTIFACT_NAME} is visible"
+              exit 0
+            fi
+            echo "Waiting for ${ARTIFACT_NAME} (attempt $i)..."
+            sleep 5
+          done
+          echo "::warning::Artifact ${ARTIFACT_NAME} still not listed after 150s, trying deploy anyway"
 
       - name: Deploy to GitHub Pages
         id: deployment
