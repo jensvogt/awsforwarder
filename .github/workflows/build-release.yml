@@ -529,7 +529,12 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: public
+          # Unique per attempt: re-running the job would otherwise add another
+          # "github-pages" artifact to the same run and deploy-pages fails on duplicates.
+          name: github-pages-${{ github.run_attempt }}
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
