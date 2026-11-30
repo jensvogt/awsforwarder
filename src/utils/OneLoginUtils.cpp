@@ -62,10 +62,29 @@ void OneLoginUtils::GetSamlAssertion(const QString &host, const QString &awsAcco
 
                 if (samlResponse.message.contains("MFA")) {
 
+                    if (samlResponse.devices.isEmpty()) {
+                        log_error("No MFA devices returned by OneLogin, account: " + awsAccount);
+                        return;
+                    }
+
+                    // The OTP is generated locally from otp.key (TOTP), so it must be verified against the
+                    // authenticator device, not whichever device OneLogin happens to list first.
+                    const SamlAssertionDevice *otpDevice = nullptr;
+                    for (const auto &device: samlResponse.devices) {
+                        log_debug("MFA device, type: " + device.deviceType + ", id: " + QString::number(device.deviceId));
+                        if (!otpDevice && device.deviceType.contains("Authenticator", Qt::CaseInsensitive)) {
+                            otpDevice = &device;
+                        }
+                    }
+                    if (!otpDevice) {
+                        log_warning("No authenticator MFA device found, falling back to first device, type: " + samlResponse.devices[0].deviceType);
+                        otpDevice = &samlResponse.devices[0];
+                    }
+
                     // MFA verification request
                     SamlVerifyRequest verifyRequest;
                     verifyRequest.appId = _appIds[awsAccount];
-                    verifyRequest.deviceId = samlResponse.devices[1].deviceId;
+                    verifyRequest.deviceId = otpDevice->deviceId;
                     verifyRequest.otpToken = OtpUtils::instance().WaitForNextToken();
                     verifyRequest.stateToken = samlResponse.stateToken;
 

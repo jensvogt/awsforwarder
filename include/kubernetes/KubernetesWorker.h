@@ -21,10 +21,13 @@ public:
      */
     explicit KubernetesWorker();
 
-public slots:
+public
+    slots:
     /**
      * @brief Threads main loop
      */
+
+
     void DoWork(const QString &awsAccount, const QString &nameSpace, const Aws::STS::Model::Credentials &credentials) const;
 
     /**
@@ -50,7 +53,7 @@ private:
      * @param nameSpace kubernetes namespace
      * @return true if forwarder process is running already
      */
-    bool IsForwarderRunning(const QString &awsAccount, const QString &nameSpace) const;
+    static bool IsForwarderRunning(const QString &awsAccount, const QString &nameSpace);
 
     /**
      * @brief Namespace
